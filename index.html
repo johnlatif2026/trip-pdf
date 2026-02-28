@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>tripESPORTS - PDF</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons (UMD) -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- html2pdf (html2canvas + jsPDF bundle) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    /* منع تكسير الكروت على نص الصفحة */
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+
+    /* وضع PDF: حل مشكلة اختفاء الـ gradient text */
+    .pdf-mode .pdf-title{
+      background: none !important;
+      -webkit-background-clip: initial !important;
+      background-clip: initial !important;
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      text-fill-color: #ffffff !important;
+    }
+
+    /* نخلي الحواف والزوايا واضحة في اللقطة */
+    #pdfArea { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900 flex items-center justify-center p-4">
+
+  <div class="relative w-full max-w-3xl">
+
+    <!-- Background Effects -->
+    <div class="absolute inset-0 bg-black/40 backdrop-blur-sm rounded-3xl"></div>
+    <div class="absolute inset-0 opacity-20 overflow-hidden rounded-3xl">
+      <div class="absolute top-10 right-10 w-64 h-64 bg-purple-500 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-10 left-10 w-64 h-64 bg-blue-500 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Main Container (this is what we'll export to PDF) -->
+    <div id="pdfArea" class="relative bg-gradient-to-br from-gray-900/90 via-blue-900/80 to-black/90 rounded-3xl border-2 border-purple-500/50 shadow-2xl overflow-hidden">
+
+      <!-- Top & Bottom Lines -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-purple-500 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-blue-500 to-transparent"></div>
+
+      <!-- Corner Accents -->
+      <div class="absolute top-4 right-4 w-20 h-20 border-t-2 border-r-2 border-purple-500/50"></div>
+      <div class="absolute top-4 left-4 w-20 h-20 border-t-2 border-l-2 border-blue-500/50"></div>
+      <div class="absolute bottom-4 right-4 w-20 h-20 border-b-2 border-r-2 border-blue-500/50"></div>
+      <div class="absolute bottom-4 left-4 w-20 h-20 border-b-2 border-l-2 border-purple-500/50"></div>
+
+      <div class="relative p-8 md:p-12">
+
+        <!-- Header -->
+        <div class="flex items-center justify-center mb-8">
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 blur-xl opacity-50"></div>
+            <div class="relative flex items-center gap-4 bg-black/50 px-8 py-4 rounded-2xl border border-purple-500/30">
+              <i data-lucide="shield" class="w-12 h-12 text-purple-400"></i>
+
+              <div class="text-center">
+                <!-- IMPORTANT: pdf-title added here -->
+                <div class="pdf-title text-3xl md:text-4xl font-bold bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent tracking-wider">
+                  tripESPORTS
+                </div>
+                <div class="text-xs text-purple-300/70 tracking-widest mt-1">
+                  PROFESSIONAL ESPORTS CLAN
+                </div>
+              </div>
+
+              <i data-lucide="trophy" class="w-12 h-12 text-blue-400"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-4 mb-8">
+          <div class="flex-1 h-px bg-gradient-to-l from-purple-500/50 to-transparent"></div>
+          <i data-lucide="target" class="w-6 h-6 text-purple-400"></i>
+          <div class="flex-1 h-px bg-gradient-to-r from-purple-500/50 to-transparent"></div>
+        </div>
+
+        <!-- Title -->
+        <div class="text-center mb-12">
+          <div class="inline-block relative">
+            <div class="absolute inset-0 bg-purple-600/20 blur-2xl"></div>
+            <h1 class="relative text-2xl md:text-3xl font-bold text-white leading-relaxed px-6 py-4">
+              نتقدم نحن Clan tripESPORTS
+              <br />
+              بعد مراجعة المتطلبات للاعب
+            </h1>
+          </div>
+        </div>
+
+        <!-- Form Cards -->
+        <div class="space-y-6 mb-8">
+
+          <!-- Name -->
+          <div class="group relative avoid-break">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-xl blur group-hover:blur-md transition-all"></div>
+            <div class="relative bg-black/40 backdrop-blur-sm border border-purple-500/30 rounded-xl p-6 hover:border-purple-400/50 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 min-w-[120px]">
+                  <i data-lucide="zap" class="w-5 h-5 text-purple-400"></i>
+                  <label class="text-xl text-purple-300 font-semibold">الاسم:</label>
+                </div>
+                <input
+                  id="name"
+                  type="text"
+                  class="flex-1 bg-gray-900/50 border border-blue-500/30 rounded-lg px-4 py-3 text-white text-lg focus:outline-none focus:border-purple-400/50 transition-all"
+                  placeholder="أدخل اسم اللاعب"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Age -->
+          <div class="group relative avoid-break">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl blur group-hover:blur-md transition-all"></div>
+            <div class="relative bg-black/40 backdrop-blur-sm border border-blue-500/30 rounded-xl p-6 hover:border-blue-400/50 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 min-w-[120px]">
+                  <i data-lucide="zap" class="w-5 h-5 text-blue-400"></i>
+                  <label class="text-xl text-blue-300 font-semibold">السن:</label>
+                </div>
+                <input
+                  id="age"
+                  type="text"
+                  class="flex-1 bg-gray-900/50 border border-blue-500/30 rounded-lg px-4 py-3 text-white text-lg focus:outline-none focus:border-blue-400/50 transition-all"
+                  placeholder="أدخل العمر"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="group relative avoid-break">
+            <div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-blue-600/20 rounded-xl blur group-hover:blur-md transition-all"></div>
+            <div class="relative bg-black/40 backdrop-blur-sm border border-purple-500/30 rounded-xl p-6 hover:border-purple-400/50 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 min-w-[120px]">
+                  <i data-lucide="target" class="w-5 h-5 text-purple-400"></i>
+                  <label class="text-xl text-purple-300 font-semibold">الحالة:</label>
+                </div>
+                <input
+                  id="status"
+                  type="text"
+                  class="flex-1 bg-gray-900/50 border border-purple-500/30 rounded-lg px-4 py-3 text-white text-lg focus:outline-none focus:border-purple-400/50 transition-all"
+                  placeholder="مقبول / مرفوض / قيد المراجعة"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Reason -->
+          <div class="group relative avoid-break">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-xl blur group-hover:blur-md transition-all"></div>
+            <div class="relative bg-black/40 backdrop-blur-sm border border-blue-500/30 rounded-xl p-6 hover:border-blue-400/50 transition-all">
+              <div class="flex items-center gap-4">
+                <div class="flex items-center gap-2 min-w-[120px]">
+                  <i data-lucide="trophy" class="w-5 h-5 text-blue-400"></i>
+                  <label class="text-xl text-blue-300 font-semibold">السبب:</label>
+                </div>
+                <textarea
+                  id="reason"
+                  class="flex-1 bg-gray-900/50 border border-blue-500/30 rounded-lg px-4 py-3 text-white text-lg focus:outline-none focus:border-blue-400/50 transition-all resize-none"
+                  placeholder="أدخل السبب"
+                  rows="2"
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="flex items-center justify-center gap-4 mt-8">
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
+          <div class="text-center">
+            <div class="text-sm text-purple-300/70 tracking-widest">PUBG MOBILE ESPORTS</div>
+            <div class="text-xs text-blue-300/50 mt-1">OFFICIAL CLAN ANNOUNCEMENT</div>
+          </div>
+          <div class="flex-1 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent"></div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Outer Glow -->
+    <div class="absolute inset-0 rounded-3xl shadow-[0_0_100px_rgba(168,85,247,0.3)] pointer-events-none"></div>
+
+  </div>
+
+  <!-- Floating Download Button (won't be inside pdfArea) -->
+  <button id="downloadBtn"
+    class="fixed right-6 top-1/2 -translate-y-1/2 z-50
+           px-5 py-4 rounded-2xl
+           bg-gradient-to-b from-purple-600 to-blue-600
+           text-white font-bold text-lg
+           shadow-2xl hover:scale-105 transition">
+    تحميل<br>PDF
+  </button>
+
+  <script>
+    // Render Lucide icons
+    if (window.lucide) lucide.createIcons();
+
+    document.getElementById('downloadBtn').addEventListener('click', async () => {
+      if (typeof window.html2pdf === 'undefined') {
+        alert('مكتبة PDF لم يتم تحميلها. تأكد من رابط html2pdf.');
+        return;
+      }
+
+      // Temporary PDF mode (fix gradient text disappearing)
+      document.body.classList.add('pdf-mode');
+
+      const element = document.getElementById('pdfArea');
+
+      // filename based on player name (fallback)
+      const name = (document.getElementById('name').value || 'player').trim();
+      const safeName = name.replace(/[\\/:*?"<>|]+/g, '-');
+      const filename = `tripESPORTS-${safeName}.pdf`;
+
+      const opt = {
+        margin: 10,
+        filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] } // reduce cutting in half
+      };
+
+      try {
+        await html2pdf().set(opt).from(element).save();
+      } finally {
+        document.body.classList.remove('pdf-mode');
+      }
+    });
+  </script>
+</body>
+</html>
+
